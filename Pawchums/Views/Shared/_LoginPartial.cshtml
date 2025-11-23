@@ -1,0 +1,138 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Pawchums.Areas.Identity.Data
+
+@inject SignInManager<PawchumsUser> SignInManager
+@inject UserManager<PawchumsUser> UserManager
+
+@{
+    bool isRescuer = false;
+    if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        isRescuer = await UserManager.IsInRoleAsync(user, "Rescuer");
+    }
+}
+
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        var user = await UserManager.GetUserAsync(User);
+        var profilePictureUrl = user?.ProfilePicture;
+
+        <li class="nav-item">
+            @if (!string.IsNullOrEmpty(profilePictureUrl))
+            {
+                <a asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage" class="profile-link">
+                    <img src="@profilePictureUrl" alt="Profile Picture" class="profile-picture" />
+                </a>
+            }
+            else if (User.IsInRole("Admin"))
+            {
+                <a id="manage" class="nav-link text-dark hover-effect" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+                    Hello Admin!
+                </a>
+            }
+            else 
+            {
+                <a id="manage" class="nav-link text-dark hover-effect" asp-area="Identity" asp-page="/Account/Manage/Index" title="Manage">
+                    @UserManager.GetUserName(User)
+                </a>
+            }
+        </li>
+        <li class="nav-item">
+            <form id="logoutForm" class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Requestrescues", new { area = "" })">
+                <button id="logout" type="submit" class="nav-link btn btn-link text-dark border-0 hover-effect">Logout</button>
+            </form>
+        </li>
+        @if (!isRescuer && !User.IsInRole("Admin"))
+        {
+            <form method="post" asp-area="Identity" asp-page="/Account/CompleteProfile">
+            <li class="nav-item">
+                <button type="submit" class="nav-link btn btn-link" id="completeprofile">Complete Profile</button>
+            </li>
+            </form>
+        }
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark hover-effect" href="@Url.Action("OurRescuers", "Requestrescues")">Our Rescuers</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark hover-effect" id="loginasadmin" asp-area="Identity" asp-page="/Account/AdminLogin">Login as an Admin</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark hover-effect" id="register" asp-area="Identity" asp-page="/Account/Register">Register as a Rescuer</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link text-dark hover-effect" id="login" asp-area="Identity" asp-page="/Account/Login">Login as a Rescuer</a>
+        </li>
+    }
+</ul>
+<style>
+    /* Modern navbar styling */
+    .navbar-nav {
+        margin-left: auto;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav-item {
+        list-style: none;
+    }
+
+    /* Hover effect for links */
+    .nav-link {
+        color: #343a40;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+        .nav-link:hover,
+        .hover-effect:hover {
+            color: #17a2b8;
+            text-decoration: none;
+            transform: scale(1.05);
+        }
+
+        .nav-link.btn-link {
+            background: none;
+            border: none;
+            text-decoration: underline;
+            font-size: 1rem;
+        }
+
+            .nav-link.btn-link:hover {
+                color: #ff5f5f;
+                text-decoration: none;
+            }
+
+    /* Style the login and register buttons */
+    .form-inline button {
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+    }
+
+    /* Profile picture styling */
+    .profile-picture {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .profile-link:hover .profile-picture {
+        transform: scale(1.1);
+    }
+
+   
+</style>
+
+<script>
+    function dismissMessage() {
+        document.getElementById('profileMessage').style.display = 'none';
+    }
+</script>

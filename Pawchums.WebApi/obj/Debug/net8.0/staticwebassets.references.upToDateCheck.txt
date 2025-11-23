@@ -1,0 +1,4 @@
+C:\Users\celti\source\repos\September24\Pawchums\Pawchums\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\celti\source\repos\September24\Pawchums\Pawchums\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\celti\source\repos\September24\Pawchums\Pawchums\obj\Debug\net8.0\staticwebassets.build.json
+C:\Users\celti\source\repos\September24\Pawchums\Pawchums\obj\Debug\net8.0\staticwebassets.build.json

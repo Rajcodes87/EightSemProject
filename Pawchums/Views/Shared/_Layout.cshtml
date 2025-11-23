@@ -1,0 +1,154 @@
+﻿@using Pawchums.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<PawchumsUser> SignInManager
+@inject UserManager<PawchumsUser> UserManager
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Pawchums</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Pawchums.styles.css" asp-append-version="true" />
+    @RenderSection("Styles", required: false)
+
+    <style>
+        /* Custom modern styling */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #28a745;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+            .navbar-brand:hover {
+                color: #218838;
+            }
+
+        .navbar-nav .nav-link {
+            font-size: 1.1rem;
+            color: #555;
+            font-weight: 500;
+            margin-left: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+            .navbar-nav .nav-link:hover {
+                color: #28a745;
+            }
+
+        .navbar-toggler {
+            border: none;
+            background-color: transparent;
+        }
+
+        .navbar-toggler-icon {
+            color: #28a745;
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        /* Footer styling with reduced padding */
+        footer.footer {
+            background-color: #343a40;
+            color: #dcdcdc;
+            padding: 10px 0; /* Reduced padding */
+        }
+
+            footer.footer a {
+                color: #6c757d;
+                transition: color 0.3s ease;
+            }
+
+                footer.footer a:hover {
+                    color: #ffffff;
+                }
+
+        /* Main container styling */
+        .container {
+            max-width: 800px;
+        }
+
+        /* Header shadow */
+        header {
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Buttons and links */
+        .btn-primary {
+            background-color: #28a745;
+            border-color: #28a745;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+            .btn-primary:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+            }
+
+        /* Smooth transitions */
+        .transition {
+            transition: all 0.3s ease;
+        }
+    </style>
+
+</head>
+<body>
+    <header class="transition">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container-fluid">
+                <a class="navbar-brand transition" asp-area="" asp-controller="Requestrescues" asp-action="Index">Pawchums</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">                  
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">                  
+                    <partial name="_LoginPartial" />
+                        <form class="d-flex ms-auto" asp-controller="Requestrescues" asp-action="Search">
+                            <input class="form-control me-2" type="search" placeholder="Search by title" aria-label="Search" name="title">
+                            <button class="btn btn-outline-success" type="submit">Search</button>
+                        </form>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container transition">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="footer text-center mt-5 transition">
+        <div class="container">
+            &copy; 2024 - Pawchums - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+   
+</body>
+</html>

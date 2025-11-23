@@ -1,0 +1,6 @@
+@Pawchums.WebApi_HostAddress = http://localhost:5232
+
+GET {{Pawchums.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

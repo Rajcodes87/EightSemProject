@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Pawchums.Models.RescuerProfileViewModel>
+
+@{
+    ViewData["Title"] = "Our Rescuers";
+}
+
+<h2>Our Rescuers</h2>
+
+<div class="row">
+    @foreach (var rescuer in Model)
+    {
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <img class="card-img-top" src="@rescuer.ProfilePicture" alt="Profile Picture">
+                <div class="card-body">
+                    <h5 class="card-title">@rescuer.FirstName @rescuer.LastName</h5>
+                    <p class="card-text">Experience: @rescuer.Experience</p>
+                    <p class="card-text">Contact: @rescuer.ContactNo</p>
+                    <p class="card-text">Rescues Completed: @rescuer.RescuesCompleted</p>
+                    <span style="display: inline;"><a asp-action="ViewQrScanner" class="btn-primary">SupportRescuer </a></span>            
+                </div>
+            </div>
+        </div>
+    }
+</div>

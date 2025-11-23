@@ -1,0 +1,262 @@
+﻿@model IEnumerable<Pawchums.Models.Requestrescue>
+@using Pawchums.Areas.Identity.Data
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<PawchumsUser> SignInManager
+@inject UserManager<PawchumsUser> UserManager
+
+@{
+    ViewData["Title"] = "Rescue Requests";
+}
+<br />
+<div id="floatingMessage" class="floating-message" style="display:none;">
+    You have initiated the rescue, please move as soon as you can.
+</div>
+    @if (SignInManager.IsSignedIn(User) && !User.IsInRole("Rescuer") && !User.IsInRole("Admin"))
+    {
+        <div id="profileMessage" class="navbar-warning">
+            <span>You haven't completed your profile. Please complete your profile to become a certified rescuer and begin rescuing animals.</span>
+            <button type="button" class="close" onclick="dismissMessage()">×</button>
+        </div>
+    }
+    <br />
+<p>
+    <span style="display: inline;"><a asp-action="Create" class="btn-primary">Request for Rescue</a></span>
+</p>
+<div>
+@if (User.IsInRole("Rescuer"))
+{
+     <span style="display: inline;"><a asp-action="YourOperations" class="btn-primary">Your Operations</a></span>
+}
+</div>
+<br />
+<div class="request-list">
+    @foreach (var item in Model)
+    {
+        <div class="request-card" id="request-@item.Id">
+            <div class="request-title">
+                <h4>@item.Title</h4>
+            </div>
+            <div class="request-location">
+                <strong>Location:</strong> @item.Location
+            </div>
+            <div class="request-picture">
+                @if (!string.IsNullOrEmpty(item.Picture))
+                {
+                    <img src="@item.Picture" alt="Pet Picture" class="pet-picture" />
+                }
+            </div>
+            <div class="request-description">
+                <strong>Description:</strong> @item.Description
+            </div>
+            <div class="request-contact">
+                <strong>Contact No:</strong> @item.ContactNo
+            </div>
+            <div class="request-date">
+                <strong>Date:</strong> @item.RequestDate
+            </div>
+            <div class="action-buttons">
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-danger">Delete</a>
+                }
+                <a asp-action="Details" asp-route-id="@item.Id" class="btn-info">Details</a>
+                @if (User.IsInRole("Rescuer"))
+                {
+                    <form asp-action="Initiate" method="post" >
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button type="submit" id="initiateRescueButton" class="btn-success">Initiate the Rescue</button>
+                    </form>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            document.querySelectorAll("#initiateRescueButton").forEach(function (button) {
+                button.addEventListener("click", function () {
+                    var message = document.getElementById("floatingMessage");
+                    message.style.display = "block";
+                    setTimeout(function () {
+                        message.style.display = "none";
+                    }, 3000);
+                });
+            });
+
+            document.querySelectorAll(".is-complete-checkbox").forEach(function (checkbox) {
+                checkbox.addEventListener("change", function () {
+                    var id = this.getAttribute("data-id");
+                    var isComplete = this.checked;
+
+                    fetch(`/Requestrescues/UpdateIsComplete/${id}`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': document.querySelector('input[name="__RequestVerificationToken"]').value
+                        },
+                        body: JSON.stringify({ isComplete: isComplete })
+                    }).then(response => {
+                        if (response.ok) {
+                            if (isComplete) {
+                                document.getElementById(`request-${id}`).remove();
+                            }
+                        } else {
+                            alert('Failed to update the request.');
+                        }
+                    });
+                });
+            });
+        });
+
+        function initiateRescue(id) {
+            var message = document.getElementById("floatingMessage");
+            message.style.display = "block";
+            setTimeout(function () {
+                message.style.display = "none";
+            }, 3000);
+        }
+    </script>
+}
+
+@section Styles {
+    <style>      
+        /* Navbar warning message styling */
+        .navbar-warning {
+            margin-left:-240px;
+            width: 1430px;
+            height:40px;
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-bottom: 1px solid #f5c6cb;
+            display: flex;
+            margin-top:-20px;
+            align-items: center;
+            position: relative;
+            top: 0;
+        }
+
+        .navbar-warning .close {
+            margin-left:500px;
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        /* Floating message style */
+        .floating-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            font-size: 14px;
+        }
+
+        /* Button styling */
+        .btn-primary, .btn-warning, .btn-danger, .btn-info, .btn-success {
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            margin: 2px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+        }
+
+        .btn-warning {
+            background-color: #ffc107;
+        }
+
+        .btn-danger {
+            background-color: #dc3545;
+        }
+
+        .btn-info {
+            background-color: #17a2b8;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+        }
+
+        .btn-primary:hover {
+            background-color: #0069d9;
+        }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+        .btn-info:hover {
+            background-color: #138496;
+        }
+
+        .btn-success:hover {
+            background-color: #218838;
+        }
+
+        /* Request List styling */
+        .request-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .request-card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 45%;
+            transition: transform 0.3s ease;
+        }
+
+            .request-card:hover {
+                transform: scale(1.05);
+            }
+
+        .request-title h4 {
+            margin-bottom: 10px;
+        }
+
+        .request-location, .request-description, .request-contact, .request-date {
+            margin-bottom: 10px;
+        }
+
+        /* Image styling */
+        .pet-picture {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* Action buttons styling */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+    </style>
+}

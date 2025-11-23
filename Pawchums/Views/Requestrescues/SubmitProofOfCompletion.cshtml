@@ -1,0 +1,35 @@
+﻿@model Pawchums.Models.ProofOfCompletionViewModel
+
+@{
+    ViewData["Title"] = "Submit Proof of Completion";
+}
+
+<h2>Submit Proof of Completion</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="CompletionProofPicture" class="control-label"></label>
+                <input asp-for="CompletionProofPicture" class="form-control" type="file" />
+                <span asp-validation-for="CompletionProofPicture" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompletionDate" class="control-label"></label>
+                <input asp-for="CompletionDate" class="form-control" type="datetime-local" />
+                <span asp-validation-for="CompletionDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompletionDescription" class="control-label"></label>
+                <textarea asp-for="CompletionDescription" class="form-control"></textarea>
+                <span asp-validation-for="CompletionDescription" class="text-danger"></span>
+            </div>
+            <input type="hidden" asp-for="RescuerId" />
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

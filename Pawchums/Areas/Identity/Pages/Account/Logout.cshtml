@@ -1,0 +1,65 @@
+﻿@page
+@model LogoutModel
+@{
+    ViewData["Title"] = "Log out";
+}
+
+<header class="text-center my-5">
+    <h1 class="text-primary mb-4">@ViewData["Title"]</h1>
+
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/Requestrescues/index", new { area = "" })" method="post">
+            <button type="submit" class="btn btn-danger btn-lg px-5 py-2 mt-3">Logout</button>
+        </form>
+    }
+    else
+    {
+        <p class="text-success fs-5 mt-4">You have successfully logged out of the application.</p>
+    }
+</header>
+
+@section Styles {
+    <style>
+        /* Custom Styling */
+        header {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #6c5ce7;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            border-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        .text-success {
+            color: #2ecc71;
+        }
+
+        .fs-5 {
+            font-size: 1.25rem;
+        }
+
+        .form-inline {
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-link {
+            text-decoration: none;
+        }
+    </style>
+}

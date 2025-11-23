@@ -1,0 +1,106 @@
+﻿@model IEnumerable<Pawchums.Models.Requestrescue>
+@{
+    ViewData["Title"] = "Your Operations";
+}
+<div class="request-list container">
+    @foreach (var item in Model)
+
+    {
+        <div class="request-card shadow-sm p-4 mb-4 rounded">
+            <div class="request-title mb-3">
+                <h4 class="text-dark">@item.Title</h4>
+            </div>
+            <div class="request-location">
+                <strong>Location:</strong> @item.Location
+            </div>
+            <div class="request-description">
+                <strong>Description:</strong> @item.Description
+            </div>
+            <div class="request-contact">
+                <strong>Contact No:</strong> @item.ContactNo
+            </div>
+            <div class="request-date">
+                <strong>Date:</strong> @item.RequestDate.ToShortDateString()
+            </div>
+            <div class="request-status mb-3">
+                <strong>Status:</strong> <span class="badge @((item.Status == "Pending") ? "bg-warning" : "bg-success")">@item.Status</span>
+            </div>
+            <div class="action-buttons text-end">
+                <form asp-action="SubmitProofOfCompletion" method="get">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button type="submit" class="btn btn-success">I have completed the Rescue</button>
+                </form>
+            </div>
+        </div>
+    }
+</div>
+
+@section Styles {
+    <style>
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #6c5ce7;
+        }
+
+        .request-card {
+            border: 1px solid #e0e0e0;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .text-dark {
+            color: #333;
+        }
+
+        .request-title h4 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .request-location, .request-description, .request-contact, .request-date, .request-status {
+            font-size: 1rem;
+            color: #555;
+            margin: 5px 0;
+        }
+
+        .badge {
+            font-size: 0.9rem;
+            padding: 0.4em 0.75em;
+            color: #fff;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+            border-color: #2ecc71;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.2s ease-in-out;
+        }
+
+        .btn-success:hover {
+            background-color: #27ae60;
+            border-color: #27ae60;
+        }
+
+        .shadow-sm {
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-primary {
+            color: #6c5ce7;
+        }
+    </style>
+}

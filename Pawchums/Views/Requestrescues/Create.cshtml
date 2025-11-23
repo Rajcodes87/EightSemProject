@@ -1,0 +1,115 @@
+﻿@model Pawchums.Models.RequestrescueViewModel
+
+@{
+    ViewData["Title"] = "Create Rescue Request";
+}
+
+<h1 class="text-center my-4" style="color: #2e8b57; font-family: Arial, sans-serif; margin-bottom:-20px">Create Rescue Request</h1>
+<hr />
+
+<div class="d-flex justify-content-center" style="padding-top: 20px; margin-top:-20px">
+    <div class="col-md-8 col-lg-6">
+        <section class="p-4 rounded shadow-lg bg-light">
+            <form asp-action="Create" enctype="multipart/form-data">
+
+                <!-- Title Input -->
+                <div class="form-group mb-3">
+                    <label asp-for="Title" class="form-label">Title</label>
+                    <input asp-for="Title" class="form-control form-control-lg shadow-sm" placeholder="Enter the title of the rescue request" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+
+                <!-- Location Input -->
+                <div class="form-group mb-3">
+                    <label asp-for="Location" class="form-label">Location</label>
+                    <input asp-for="Location" class="form-control form-control-lg shadow-sm" placeholder="Enter the location of the rescue" />
+                    <span asp-validation-for="Location" class="text-danger"></span>
+                </div>
+
+                <!-- Picture Upload -->
+                <div class="form-group mb-3">
+                    <label asp-for="Picture" class="form-label">Picture</label>
+                    <input asp-for="Picture" type="file" class="form-control form-control-lg shadow-sm" />
+                    <span asp-validation-for="Picture" class="text-danger"></span>
+                </div>
+
+                <!-- Description Input -->
+                <div class="form-group mb-3">
+                    <label asp-for="Description" class="form-label">Description</label>
+                    <textarea asp-for="Description" class="form-control form-control-lg shadow-sm" placeholder="Describe the rescue request in detail" rows="4"></textarea>
+                    <span asp-validation-for="Description" class="text-danger"></span>
+                </div>
+
+                <!-- Contact Number Input -->
+                <div class="form-group mb-3">
+                    <label asp-for="ContactNo" class="form-label">Contact Number</label>
+                    <input asp-for="ContactNo" class="form-control form-control-lg shadow-sm" placeholder="Enter a contact number" />
+                    <span asp-validation-for="ContactNo" class="text-danger"></span>
+                </div>
+
+                <!-- Request Date Input -->
+                <div class="form-group mb-3">
+                    <label asp-for="RequestDate" class="form-label">Request Date</label>
+                    <input asp-for="RequestDate" type="datetime-local" class="form-control form-control-lg shadow-sm" />
+                    <span asp-validation-for="RequestDate" class="text-danger"></span>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-group text-center mt-4">
+                    <input type="submit" value="Create" class="btn btn-success btn-lg px-4 py-2" />
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Styles {
+    <style>
+        /* Custom Form Styling for Consistency */
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        h1, h4 {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .form-control {
+            border-radius: 0.375rem;
+            padding: 10px;
+            border-color: #ced4da;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .btn-success {
+            background-color: #28a745;
+            border-color: #28a745;
+            color: white;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+            .btn-success:hover {
+                background-color: #218838;
+                border-color: #1e7e34;
+            }
+
+        .shadow-lg {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .my-4 {
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+    </style>
+}

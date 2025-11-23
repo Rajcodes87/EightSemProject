@@ -1,0 +1,50 @@
+﻿@page
+@model Pawchums.Areas.Identity.Pages.Account.CompleteProfileModel
+@{
+    ViewData["Title"] = "Complete Profile";
+}
+
+<h2>Complete Profile</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label asp-for="Input.ProfilePicture" class="control-label"></label>
+                <input asp-for="Input.ProfilePicture" class="form-control" type="file" />
+                <span asp-validation-for="Input.ProfilePicture" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.Experience" class="control-label"></label>
+                <select asp-for="Input.Experience" class="form-control">
+                    <option value="">None</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="Above">Above</option>
+                </select>               
+                <span asp-validation-for="Input.QrScanner" class="text-danger"></span>
+                <div class="form-group">
+                    <label asp-for="Input.QrScanner" class="control-label"></label>
+                    <input asp-for="Input.QrScanner" class="form-control" type="file" />
+                    <span asp-validation-for="Input.QrScanner" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Input.Contact_no" class="control-label"></label>
+                    <input asp-for="Input.Contact_no" class="form-control" type="number" />
+                    <span asp-validation-for="Input.Contact_no" class="text-danger"></span>
+                </div>
+                
+            </div>
+            <div class="form-group">
+                <label asp-for="Input.IdentityDocument" class="control-label"></label>
+                <input asp-for="Input.IdentityDocument" class="form-control" type="file" />
+                <span asp-validation-for="Input.IdentityDocument" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+        <partial name="_ValidationScriptsPartial" />
+}
